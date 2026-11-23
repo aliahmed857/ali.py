@@ -1,0 +1,2 @@
+Graduate|Ali Farag|1123|Master's in Electrical Engineering|90,80,85,
+Undergraduate|Ali Ahmed|2501123|Electrical Engineering|90,95,85,

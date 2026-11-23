@@ -1,10 +1,11 @@
 
 # ---------------- Base class (Milestones 1 & 3) ----------------
+
 class Student:
     def __init__(self, name, student_id):
         self.name = name
         self.student_id = student_id
-        self.__grades = [] # private: two underscores
+        self.__grades = []
 
     def get_grades(self):
         return self.__grades
@@ -16,12 +17,13 @@ class Student:
             print("Invalid grade:", grade, "- must be between 0 and 100")
 
     def calculate_average(self):
-        if len(self.__grades) == 0: # avoid dividing by zero
+        if len(self.__grades) == 0:
             return 0
         return sum(self.__grades) / len(self.__grades)
 
     def calculate_grade(self):
         avg = self.calculate_average()
+
         if avg >= 70:
             return "A"
         elif avg >= 60:
@@ -41,12 +43,13 @@ class Student:
 
 
 # ---------------- Child classes (Milestone 4) ----------------
+
 class UndergraduateStudent(Student):
     def __init__(self, name, student_id, major):
-        super().__init__(name, student_id) # reuse the parent constructor
+        super().__init__(name, student_id)
         self.major = major
 
-    def display_info(self): # overridden method
+    def display_info(self):
         print("--- Undergraduate Student ---")
         super().display_info()
         print("Major:", self.major)
@@ -57,16 +60,101 @@ class GraduateStudent(Student):
         super().__init__(name, student_id)
         self.program_title = program_title
 
-    def display_info(self): # overridden method
+    def display_info(self):
         print("--- Graduate Student ---")
         super().display_info()
         print("Program:", self.program_title)
 
 
-# =================== MILESTONE 5 - YOUR CODE ===================
+# =================== MILESTONE 6 - SORTING ===================
 
-undergraduatestudent1= UndergraduateStudent("Ali Ahmed", 2501123, "Electrical Engineering")
-graduatestudent1= GraduateStudent("Ali Farag", 1123, "Master's in Electrical Engineering")
+def Grades_sort(students):
+    n = len(students)
+
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if students[j].calculate_average() > students[j + 1].calculate_average():
+                students[j], students[j + 1] = students[j + 1], students[j]
+
+    return students
+
+
+# =================== MILESTONE 7 - SAVE STUDENTS ===================
+
+def save_students(students):
+    with open("students.txt", "w") as file:
+
+        for student in students:
+            if isinstance(student, UndergraduateStudent):
+                student_type = "Undergraduate"
+                extra = student.major
+
+            else:
+                student_type = "Graduate"
+                extra = student.program_title
+
+            grades = ""
+
+            for grade in student.get_grades():
+                grades = grades + str(grade) + ","
+
+            file.write(student_type + "|")
+            file.write(student.name + "|")
+            file.write(str(student.student_id) + "|")
+            file.write(extra + "|")
+            file.write(grades + "\n")
+
+    print("Students saved successfully")
+
+
+
+# =================== MILESTONE 7 - READ STUDENTS ===================
+
+def read_students():
+
+    students = []
+
+    try:
+        with open("students.txt", "r") as file:
+
+            for line in file:
+                parts = line.strip().split("|")
+
+                student_type = parts[0]
+                name = parts[1]
+                student_id = int(parts[2])
+                extra = parts[3]
+                grades_text = parts[4]
+
+                if student_type == "Undergraduate":
+                    student = UndergraduateStudent(name, student_id, extra)
+
+                else:
+                    student = GraduateStudent(name, student_id, extra)
+
+                grades = grades_text.split(",")
+
+                for grade in grades:
+                    if grade != "":
+                        student.add_grades(float(grade))
+
+                students.append(student)
+
+    except FileNotFoundError:
+        print("students.txt does not exist")
+
+    return students
+
+# =================== MILESTONE 5 - CREATE STUDENTS ===================
+
+undergraduatestudent1 = UndergraduateStudent(
+    "Ali Ahmed", 2501123, "Electrical Engineering"
+)
+
+graduatestudent1 = GraduateStudent(
+    "Ali Farag", 1123, "Master's in Electrical Engineering"
+)
+
 
 undergraduatestudent1.add_grades(90)
 undergraduatestudent1.add_grades(95)
@@ -76,10 +164,32 @@ graduatestudent1.add_grades(90)
 graduatestudent1.add_grades(80)
 graduatestudent1.add_grades(85)
 
+
 print("Undergraduate Student Information:")
 undergraduatestudent1.display_info()
 
-print("Graduate Student Information:")
+print("\nGraduate Student Information:")
 graduatestudent1.display_info()
 
 
+# =================== MILESTONE 6 - TEST SORTING ===================
+
+students = [undergraduatestudent1, graduatestudent1]
+
+students = Grades_sort(students)
+
+print("\nStudents Sorted by Average Grades:")
+
+for student in students:
+    student.display_info()
+
+# =================== MILESTONE 7 - TEST FILE HANDLING ===================
+
+save_students(students)
+
+saved_students = read_students()
+
+print("\nStudents Read From File:")
+
+for student in saved_students:
+    student.display_info()
