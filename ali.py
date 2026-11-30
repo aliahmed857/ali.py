@@ -81,8 +81,8 @@ def Grades_sort(students):
 
 # =================== MILESTONE 7 - SAVE STUDENTS ===================
 
-def save_students(students):
-    with open("students.txt", "w") as file:
+def save_students(students, filename="students.txt"):
+    with open(filename, "w") as file:
 
         for student in students:
             if isinstance(student, UndergraduateStudent):
@@ -110,12 +110,12 @@ def save_students(students):
 
 # =================== MILESTONE 7 - READ STUDENTS ===================
 
-def read_students():
+def read_students(filename="students.txt"):
 
     students = []
 
     try:
-        with open("students.txt", "r") as file:
+        with open(filename, "r") as file:
 
             for line in file:
                 parts = line.strip().split("|")
@@ -147,49 +147,58 @@ def read_students():
 
 # =================== MILESTONE 5 - CREATE STUDENTS ===================
 
-undergraduatestudent1 = UndergraduateStudent(
-    "Ali Ahmed", 2501123, "Electrical Engineering"
-)
+if __name__ == "__main__":
 
-graduatestudent1 = GraduateStudent(
-    "Ali Farag", 1123, "Master's in Electrical Engineering"
-)
+    undergraduatestudent1 = UndergraduateStudent(
+        "Ali Ahmed", 2501123, "Electrical Engineering"
+    )
 
+    graduatestudent1 = GraduateStudent(
+        "Ali Farag", 1123, "Master's in Electrical Engineering"
+    )
 
-undergraduatestudent1.add_grades(90)
-undergraduatestudent1.add_grades(95)
-undergraduatestudent1.add_grades(85)
+    # Add grades
 
-graduatestudent1.add_grades(90)
-graduatestudent1.add_grades(80)
-graduatestudent1.add_grades(85)
+    undergraduatestudent1.add_grades(90)
+    undergraduatestudent1.add_grades(95)
+    undergraduatestudent1.add_grades(85)
 
+    graduatestudent1.add_grades(90)
+    graduatestudent1.add_grades(80)
+    graduatestudent1.add_grades(85)
 
-print("Undergraduate Student Information:")
-undergraduatestudent1.display_info()
+    # Display students
 
-print("\nGraduate Student Information:")
-graduatestudent1.display_info()
+    print("Undergraduate Student Information:")
+    undergraduatestudent1.display_info()
 
+    print("\nGraduate Student Information:")
+    graduatestudent1.display_info()
 
-# =================== MILESTONE 6 - TEST SORTING ===================
+    # =================== MILESTONE 6 - TEST SORTING ===================
 
-students = [undergraduatestudent1, graduatestudent1]
+    students = [undergraduatestudent1, graduatestudent1]
 
-students = Grades_sort(students)
+    students = Grades_sort(students)
 
-print("\nStudents Sorted by Average Grades:")
+    print("\nStudents Sorted by Average Grades:")
 
-for student in students:
-    student.display_info()
+    for student in students:
+        student.display_info()
 
-# =================== MILESTONE 7 - TEST FILE HANDLING ===================
+    # =================== MILESTONE 7 - TEST FILE HANDLING ===================
 
-save_students(students)
+    # Save students
 
-saved_students = read_students()
+    save_students(students)
 
-print("\nStudents Read From File:")
+    # Read students
 
-for student in saved_students:
-    student.display_info()
+    saved_students = read_students()
+
+    print("\nStudents Read From File:")
+
+    for student in saved_students:
+        student.display_info()
+
+    

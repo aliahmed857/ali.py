@@ -1,0 +1,2 @@
+Undergraduate|Ali|123|Engineering|80,90,
+Graduate|Ahmed|456|Master's Degree|70,100,
