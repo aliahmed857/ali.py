@@ -1,0 +1,2 @@
+Graduate|2|2501123|Master's EEE|85.0,
+Undergraduate|Ali|25011|EEE|85.0,

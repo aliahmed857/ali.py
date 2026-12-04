@@ -88,7 +88,6 @@ def save_students(students, filename="students.txt"):
             if isinstance(student, UndergraduateStudent):
                 student_type = "Undergraduate"
                 extra = student.major
-
             else:
                 student_type = "Graduate"
                 extra = student.program_title
@@ -105,7 +104,6 @@ def save_students(students, filename="students.txt"):
             file.write(grades + "\n")
 
     print("Students saved successfully")
-
 
 
 # =================== MILESTONE 7 - READ STUDENTS ===================
@@ -128,7 +126,6 @@ def read_students(filename="students.txt"):
 
                 if student_type == "Undergraduate":
                     student = UndergraduateStudent(name, student_id, extra)
-
                 else:
                     student = GraduateStudent(name, student_id, extra)
 
@@ -141,64 +138,85 @@ def read_students(filename="students.txt"):
                 students.append(student)
 
     except FileNotFoundError:
-        print("students.txt does not exist")
+        print(filename, "does not exist")
 
     return students
 
-# =================== MILESTONE 5 - CREATE STUDENTS ===================
+
+
+def main():
+    students = []
+
+    while True:
+        print("\n===== Student Management System =====")
+        print("1. Add a student")
+        print("2. Enter grades")
+        print("3. Save students")
+        print("4. Retrieve students")
+        print("5. Display all students")
+        print("6. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            name = input("Enter student name: ")
+            student_id = int(input("Enter student ID: "))
+
+            print("1. Undergraduate")
+            print("2. Graduate")
+
+            student_type = input("Choose student type: ")
+
+            if student_type == "1":
+                major = input("Enter major: ")
+                student = UndergraduateStudent(name, student_id, major)
+
+            elif student_type == "2":
+                program = input("Enter program title: ")
+                student = GraduateStudent(name, student_id, program)
+
+            else:
+                print("Invalid student type")
+                continue
+
+            students.append(student)
+            print("Student added successfully")
+
+        elif choice == "2":
+            student_id = int(input("Enter student ID: "))
+
+            found = False
+
+            for student in students:
+                if student.student_id == student_id:
+                    grade = float(input("Enter grade: "))
+                    student.add_grades(grade)
+                    found = True
+                    break
+
+            if not found:
+                print("Student not found")
+
+        elif choice == "3":
+            save_students(students)
+
+        elif choice == "4":
+            students = read_students()
+
+        elif choice == "5":
+            for student in students:
+                student.display_info()
+                print("Letter Grade:", student.calculate_grade())
+
+        elif choice == "6":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice")
+
 
 if __name__ == "__main__":
+    main()
 
-    undergraduatestudent1 = UndergraduateStudent(
-        "Ali Ahmed", 2501123, "Electrical Engineering"
-    )
 
-    graduatestudent1 = GraduateStudent(
-        "Ali Farag", 1123, "Master's in Electrical Engineering"
-    )
-
-    # Add grades
-
-    undergraduatestudent1.add_grades(90)
-    undergraduatestudent1.add_grades(95)
-    undergraduatestudent1.add_grades(85)
-
-    graduatestudent1.add_grades(90)
-    graduatestudent1.add_grades(80)
-    graduatestudent1.add_grades(85)
-
-    # Display students
-
-    print("Undergraduate Student Information:")
-    undergraduatestudent1.display_info()
-
-    print("\nGraduate Student Information:")
-    graduatestudent1.display_info()
-
-    # =================== MILESTONE 6 - TEST SORTING ===================
-
-    students = [undergraduatestudent1, graduatestudent1]
-
-    students = Grades_sort(students)
-
-    print("\nStudents Sorted by Average Grades:")
-
-    for student in students:
-        student.display_info()
-
-    # =================== MILESTONE 7 - TEST FILE HANDLING ===================
-
-    # Save students
-
-    save_students(students)
-
-    # Read students
-
-    saved_students = read_students()
-
-    print("\nStudents Read From File:")
-
-    for student in saved_students:
-        student.display_info()
-
-    

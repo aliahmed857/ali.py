@@ -1,3 +1,4 @@
+
 import unittest
 import os
 
@@ -10,7 +11,7 @@ from ali import read_students
 
 class TestStudent(unittest.TestCase):
 
-    
+    # Test 1: Calculate average with valid grades
     def test_calculate_average(self):
         student = Student("Ali", 123)
 
@@ -21,7 +22,7 @@ class TestStudent(unittest.TestCase):
         self.assertEqual(student.calculate_average(), 90)
 
 
-    
+    # Test 2: Invalid grades should be rejected
     def test_invalid_grades(self):
         student = Student("Ali", 123)
 
@@ -36,17 +37,17 @@ class TestStudent(unittest.TestCase):
         self.assertEqual(student.get_grades(), [0, 100])
 
 
-    
+    # Test 3: Student with no grades
     def test_no_grades(self):
         student = Student("Ali", 123)
 
         self.assertEqual(student.calculate_average(), 0)
 
 
-    
+    # Test 4: Read student information from file
     def test_read_students(self):
         student1 = UndergraduateStudent("Ali", 123, "Engineering")
-        student2 = GraduateStudent("Ahmed", 1123, "Master's Degree")
+        student2 = GraduateStudent("Ahmed", 456, "Master's Degree")
 
         student1.add_grades(80)
         student1.add_grades(90)
@@ -69,7 +70,7 @@ class TestStudent(unittest.TestCase):
         self.assertEqual(saved_students[1].get_grades(), [70.0, 100.0])
 
 
-    
+    # Test 5: Missing file should not crash the program
     def test_missing_file(self):
         filename = "missing_students.txt"
 
