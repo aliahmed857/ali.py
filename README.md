@@ -1,5 +1,3 @@
-+# Student Management System
-
 ## 1. System Description
 
 The Student Management System is a Python application designed to help teachers manage student information and academic grades.
