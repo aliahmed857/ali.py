@@ -127,3 +127,6 @@ Previously saved student’s records can be loaded with the Retrieve Students op
 The Student Managment System gives a simple way to manage student information and grades.
 
 In this project, Object-Orianted Programming, inheritance, file handling, sorting algorithms, unit testing, and linux deployment were applied in a practical python application. 
+
+
+- Git Hub Repositry Link: https://github.com/aliahmed857/ali.py.git 
