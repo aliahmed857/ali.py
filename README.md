@@ -1,134 +1,129 @@
-## 1. System Description
+## 1. Student Management System.
 
-The Student Management System is a Python application designed to help teachers manage student information and academic grades.
+- Student Management System is a simple python application to manage student's information and students’ grades for teachers.
 
-The system allows users to:
-- Add undergraduate and graduate students.
-- Enter and validate student grades.
-- Calculate the average grade for each student.
-- Calculate the letter grade.
-- Display student information.
+- At end of the project the user will be able to:
+
+- Recruit Undergraduate and Graduate students.
+
+- Enter student's  grades.
+
+- Check student's grades.
+
+- Find the average grade of each student.
+
+- Find the letter grade of each student.
+
+- Display student’s information.
+
 - Sort students according to their average grades.
-- Save student records to a text file.
-- Retrieve previously saved student records.
 
-The application uses Object-Oriented Programming concepts such as classes, inheritance, encapsulation, and methods.
+- Write students records to a text file.
 
-## 2. Code Breakdown
+- View students records that have been saved.
 
-### Student Class
+- The Application has been programmed based on OOP (Object Oriented Programming) concepts such as classes, inheritance, encapsulation, methods.
 
-The `Student` class is the base class of the system.
+## 2. Code Explanation.
 
-It stores:
+### student class 
+
+The `Student` class is the base class of the system
+
+it stores:
 - Student name.
 - Student ID.
 - Student grades.
 
-Its main methods include:
+Its main methods includes:
 
-- `add_grades()`: Adds a grade after checking that it is between 0 and 100.
-- `get_grades()`: Returns the student's grades.
-- `calculate_average()`: Calculates the average of the student's grades.
-- `calculate_grade()`: Determines the letter grade based on the average.
-- `display_info()`: Displays the student's information.
+- `add_grades()`: add grades after check if the grades between 0 and 100.
+- `get_grades()`: return student's grades.
+- `calculate_average()`: calculate average of the student's grades.
+- `calculate_grades()`: determin the letter grades based on average.
+- `display_info()`: display student's information.
 
-### UndergraduateStudent Class
+### UndergraduateStudent Class.
 
-This class inherits from the `Student` class.
+This class inherits from `Student` class.
+It adds the student's major, for example EEE Engineering.
 
-It adds the student's major, such as Electrical Engineering.
+### GraduateStudent Class.
 
-### GraduateStudent Class
+This class inherits from `Student` class, and add the graduate student's program title.
 
-This class also inherits from the `Student` class.
-
-It adds the graduate student's program title.
-
-### Grades_sort Function
+### Grades_sort Function.
 
 Sorts students according to their average grades in ascending order.
 
-### File Handling Functions
+### File Handling Function.
+- `save_student()`: save student records in `students.txt`.
+- `read_students()`: read saved student records from the text file.
 
-- `save_students()`: Saves student records in `students.txt`.
-- `read_students()`: Reads previously saved student records from the text file.
+### Interactive Menu.
 
-### Interactive Menu
-
-The `main()` function provides an interactive menu that allows teachers to use the system through the terminal.
-
-## 3. Usage Instructions
-
-### Requirements
-
-- Python 3 installed on the computer.
-- The project files downloaded or cloned from GitHub.
-
-### Running the Application
-
-1. Open a terminal.
-2. Navigate to the project folder.
-3. Run the following command:
+The `main()` function makes an interactive menu that allows teachers to use the system through the terminal.
 
 
-python3 ali.py 
+### 3. How to Run the Application.
+
+- Should have Python 3 installed in computer.
+- Files that has been downloaded/Cloned from Github into your project.
+
+1)  Open a terminal.
+2)  Navigate to the project folder.
+3)  Type the following command:
+
+python3 ali.py
 
 
-### Main Menu
+### Main Menu.
 
-The application displays the following options:
+The system display the following options:
 
-1. Add a student
-2. Enter grades
-3. Save students
-4. Retrieve students
-5. Display all students
-6. Exit
+1) Add student
+2) Enter grades
+3) Save students
+4) Retrieve students
+5) Display all students
+6) Exit
 
 
+## 4. Testing.
+I tested the application with the testing framework of Python which is called `unittest`.
 
-## 4. Testing
+### Running the tests.
 
-The application was tested using Python's built-in `unittest` framework.
-
-### Running the Tests
-
-Execute the following command:
-
+- Run this command : 
 
 python -m unittest -v test_students
 
+### Testing results.
 
-### Testing Results
+Five Units Tests are run.
 
-Five unit tests were executed successfully.
+As : 
 
-The tests cover:
+- Calculate the average grades.
+- Rejecting the invalid grades (lower than 0 or more than 100).
+- Handling students who has no grade.
+- Handle the case of missing students data file.
+- Saved the Student Records with Reading.
 
-- Calculating the average grade.
-- Rejecting invalid grades (below 0 or above 100).
-- Handling students without grades.
-- Handling a missing student data file.
-- Reading saved student records.
+**Results:** ok 5 tests successfully.
 
-**Result:** All 5 tests passed successfully.
+## 5. Deployment Guide.
 
+I deployed and tested the application in a Linux environment.
+We use LabEx simulator to deploy the application in a Linux environment. 
 
-## 5. Deployment Instructions
+Their information are saved in a text file named `students.txt`.
+When the user clicks on the Save Students button, a file will be created or updated.
 
-The application was deployed and tested using a Linux environment through the LabEx simulator, which provides a Raspberry Pi/Linux-style terminal environment.
+Previously saved student’s records can be loaded with the Retrieve Students option.
 
+### 6. Conclusion.
 
+The Student Managment System gives a simple way to manage student information and grades.
 
-### Data Storage
-
-Student information is stored in a text file named `students.txt`.
-
-The file is created or updated when the user selects the Save Students option. Previously saved records can be loaded using the Retrieve Students option.
-
-## 6. Conclusion
-
-The Student Management System provides a simple way to manage student information and grades.
-
-Through this project, Object-Oriented Programming, inheritance, file handling, sorting algorithms, unit testing, and Linux deployment were applied in a practical Python application.
+In this project, Object-Orianted Programming, inheritance, file handling, sorting algorithms, unit testing, and linux deployment were applied in a practical python application. 
